@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://akrohit.dev/sitemap.xml
