@@ -1,13 +1,12 @@
 export const siteConfig = {
   name: "AK Rohit",
-  tagline: "Mechanical Engineering Student | TKMCE | Innovative Problem Solver",
+  title: "AK Rohit | Mechanical Engineering Student, TKM College of Engineering",
   description:
-    "Portfolio of AK Rohit — a passionate Mechanical Engineering student at TKM College of Engineering, pursuing research in thermal analysis, materials science, and advanced manufacturing.",
-  url: "https://akrohit.dev",
+    "AK Rohit is a mechanical engineering student at TKM College of Engineering, Kerala, working on component design, FEA, CFD and thermal analysis.",
   email: "rohitak202395@gmail.com",
-  phone: "+91-9188335983",
   location: "Trivandrum, Kerala",
-  linkedin: "https://linkedin.com/in/ak-rohit",
+  linkedin: { username: "ak-rohit", url: "https://linkedin.com/in/ak-rohit" },
+  github: { username: "akrohit-dev", url: "https://github.com/akrohit-dev" },
 };
 
 export const education = [
@@ -16,8 +15,8 @@ export const education = [
     institution: "TKM College of Engineering",
     location: "Kollam, Kerala",
     period: "2024 – Present",
-    score: "CGPA: 8.91 / 10",
-    current: true,
+    score: "9.22 / 10",
+    scoreLabel: "CGPA",
   },
   {
     degree: "Higher Secondary Education (Class XII)",
@@ -25,7 +24,6 @@ export const education = [
     location: "Kerala",
     period: "2022 – 2024",
     score: "91.4%",
-    current: false,
   },
   {
     degree: "Secondary Education (Class X)",
@@ -33,48 +31,54 @@ export const education = [
     location: "Kerala",
     period: "2021 – 2022",
     score: "92.8%",
-    current: false,
   },
 ];
 
 export const projects = [
   {
-    title: "Al₂O₃ Nanofluid Thermal Analysis",
+    id: "nanofluid",
+    title: "Al₂O₃ nanofluid thermal analysis",
     description:
-      "Synthesized Aluminium Oxide (Al₂O₃) nanofluid and characterized its thermal properties. Achieved a 7.94% improvement in thermal conductivity over the base fluid, with potential application as an advanced IC engine coolant.",
+      "Synthesised aluminium oxide (Al₂O₃) nanofluid and characterised its thermal properties, with potential application as an advanced IC engine coolant.",
+    role: "Active team member in synthesising the nanofluid and checking its thermal conductivity.",
     tags: ["Nanofluid Synthesis", "Thermal Analysis", "Heat Transfer", "Materials Science"],
-    highlight: "+7.94% Thermal Conductivity",
-    icon: "🔬",
+    // Names from `skills` below that link here
+    skills: ["Nanofluid Synthesis", "Heat Transfer"],
+    change: "+7.94%",
+    measure: "thermal conductivity over the base fluid",
+    bars: [
+      { label: "Base fluid", value: 100, display: "100" },
+      { label: "With Al₂O₃", value: 107.94, display: "107.94" },
+    ],
+    unit: "Relative, base fluid = 100",
   },
   {
-    title: "Mild Steel Crane Wire Ropes Study",
+    id: "wire-rope",
+    title: "Heat treatment of mild steel crane wire ropes",
     description:
-      "Investigated the effects of various heat treatment processes on the mechanical properties of mild steel crane wire ropes. Improved Ultimate Tensile Strength (UTS) significantly through optimized treatment cycles.",
-    tags: ["Heat Treatment", "Metallography", "Tensile Testing", "Materials Engineering"],
-    highlight: "UTS: 444.15 → 528.29 MPa",
-    icon: "⚙️",
+      "Investigated how various heat treatment processes affect the mechanical properties of mild steel crane wire ropes.",
+    role: "Tested ultimate tensile strength on a universal testing machine (UTM) and hardness on a Brinell hardness testing machine.",
+    tags: ["Heat Treatment", "Metallography", "Tensile Testing", "Brinell Hardness", "Materials Engineering"],
+    skills: ["Metallography", "Tensile Testing", "Hardness Testing"],
+    change: "+18.9%",
+    measure: "ultimate tensile strength after heat treatment",
+    bars: [
+      { label: "Before", value: 444.15, display: "444.15" },
+      { label: "After", value: 528.29, display: "528.29" },
+    ],
+    unit: "Ultimate tensile strength, MPa",
   },
 ];
 
 export const skills = {
-  "Design & Analysis": [
-    { name: "AutoCAD", level: 85 },
-    { name: "SolidWorks", level: 80 },
-    { name: "Thermodynamics", level: 88 },
-    { name: "Fluid Mechanics", level: 85 },
-    { name: "Heat Transfer", level: 87 },
+  "Design & analysis": ["AutoCAD", "SolidWorks", "ANSYS", "Thermodynamics", "Fluid Mechanics", "Heat Transfer"],
+  "Practical & testing": [
+    "Welding",
+    "Casting",
+    "Metallography",
+    "Tensile Testing",
+    "Hardness Testing",
+    "Nanofluid Synthesis",
   ],
-  "Practical & Testing": [
-    { name: "Welding", level: 78 },
-    { name: "Casting", level: 75 },
-    { name: "Metallography", level: 80 },
-    { name: "Tensile Testing", level: 82 },
-    { name: "Hardness Testing", level: 80 },
-    { name: "Nanofluid Synthesis", level: 85 },
-  ],
-  "Programming & Tools": [
-    { name: "Python", level: 65 },
-    { name: "LaTeX", level: 78 },
-    { name: "MS Office Suite", level: 90 },
-  ],
+  "Programming & tools": ["Python", "LaTeX", "MS Office Suite"],
 };

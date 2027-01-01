@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    groups:
+      monthly-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+      security-fixes:
+        applies-to: security-updates
+        patterns: ["*"]
+    ignore:
+      # Major upgrades can break the site, so do those by hand.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      actions:
+        patterns: ["*"]

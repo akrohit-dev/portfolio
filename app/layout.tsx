@@ -1,93 +1,66 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
-import { Dock } from "@/components/dock";
+import { JsonLd } from "@/components/json-ld";
+import { siteConfig } from "@/data/resume";
+import { siteUrl } from "@/lib/site-url";
+
+// Its stand-in while loading is in globals.css, sized for the wide cut used in headings
+const display = localFont({
+  src: "../assets/fonts/archivo-latin.woff2",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+  variable: "--font-display",
+  adjustFontFallback: false,
+});
+const sans = localFont({
+  src: "../assets/fonts/ibm-plex-sans-latin.woff2",
+  weight: "100 700",
+  variable: "--font-sans",
+  adjustFontFallback: "Arial",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://akrohit.dev"),
-  title: {
-    default: "AK Rohit — Mechanical Engineering Portfolio",
-    template: "%s | AK Rohit",
-  },
-  description:
-    "Portfolio of AK Rohit — a Mechanical Engineering student at TKM College of Engineering, specializing in thermal analysis, materials science, and advanced manufacturing.",
-  keywords: [
-    "AK Rohit",
-    "Mechanical Engineering",
-    "TKMCE",
-    "TKM College of Engineering",
-    "Nanofluid",
-    "Thermal Analysis",
-    "Portfolio",
-    "Kerala",
-    "Engineering Student",
-  ],
-  authors: [{ name: "AK Rohit", url: "https://akrohit.dev" }],
-  creator: "AK Rohit",
+  metadataBase: new URL(siteUrl),
+  title: siteConfig.title,
+  description: siteConfig.description,
+  authors: [{ name: siteConfig.name, url: siteUrl }],
+  creator: siteConfig.name,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://akrohit.dev",
-    title: "AK Rohit — Mechanical Engineering Portfolio",
-    description:
-      "Explore the projects, research, and skills of AK Rohit, a Mechanical Engineering student from Kerala.",
-    siteName: "AK Rohit Portfolio",
+    url: siteUrl,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: "AK Rohit — Mechanical Engineering Portfolio",
-    description:
-      "Explore the projects, research, and skills of AK Rohit, a Mechanical Engineering student from Kerala.",
+    title: siteConfig.title,
+    description: siteConfig.description,
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "AK Rohit",
-  url: "https://akrohit.dev",
-  email: "rohitak202395@gmail.com",
-  telephone: "+91-9188335983",
-  jobTitle: "Mechanical Engineering Student",
-  worksFor: {
-    "@type": "EducationalOrganization",
-    name: "TKM College of Engineering",
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Trivandrum",
-    addressRegion: "Kerala",
-    addressCountry: "IN",
-  },
-  sameAs: ["https://linkedin.com/in/ak-rohit"],
-};
+export const viewport: Viewport = { themeColor: "#e6e9e8" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
-      <body className="bg-background text-text-primary antialiased">
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+      <body>
+        <JsonLd />
+        <a
+          href="#main"
+          className="fixed left-4 top-3 z-[60] -translate-y-20 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:translate-y-0"
+        >
+          Skip to content
+        </a>
         {children}
-        <Dock />
       </body>
     </html>
   );
