@@ -5,6 +5,7 @@
 *.jpg binary
 *.ico binary
 *.pdf binary
+*.webp binary
 *.woff2 binary
 
 # Generated: keep it out of diffs and language stats

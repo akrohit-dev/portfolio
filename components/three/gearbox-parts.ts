@@ -31,7 +31,7 @@ const moved = (x: number, y: number, z = 0) => new THREE.Matrix4().makeTranslati
  * Outline of an involute gear. Tooth 0 is centred on the +X axis.
  * `backlash` narrows each tooth (negative widens it, for cutting tooth spaces).
  */
-export function gearOutline(teeth: number, inner: number, outer: number, backlash: number, turn = 0): Point[] {
+function gearOutline(teeth: number, inner: number, outer: number, backlash: number, turn = 0): Point[] {
   const pitchRadius = (MODULE * teeth) / 2;
   const baseRadius = pitchRadius * Math.cos(PRESSURE_ANGLE);
 

@@ -112,7 +112,6 @@
     outline: 2px solid var(--primary);
     outline-offset: 3px;
   }
-
 }
 
 @layer components {
