@@ -4,7 +4,6 @@ export const siteConfig = {
   description:
     "AK Rohit is a mechanical engineering student at TKM College of Engineering, Kerala, working on component design, FEA, CFD and thermal analysis.",
   email: "rohitak202395@gmail.com",
-  phone: "+91-9188335983",
   location: "Trivandrum, Kerala",
   linkedin: { username: "ak-rohit", url: "https://linkedin.com/in/ak-rohit" },
   github: { username: "akrohit-dev", url: "https://github.com/akrohit-dev" },

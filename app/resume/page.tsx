@@ -29,7 +29,6 @@ export const metadata: Metadata = {
 
 const contact = [
   { href: `mailto:${siteConfig.email}`, text: siteConfig.email },
-  { href: `tel:${siteConfig.phone}`, text: siteConfig.phone },
   { href: siteConfig.linkedin.url, text: `linkedin.com/in/${siteConfig.linkedin.username}` },
   { href: siteConfig.github.url, text: `github.com/${siteConfig.github.username}` },
 ];

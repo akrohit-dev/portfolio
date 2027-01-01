@@ -12,7 +12,6 @@ export function GET() {
     `N:;${siteConfig.name};;;`,
     "TITLE:Mechanical Engineering Student",
     `EMAIL;TYPE=INTERNET:${siteConfig.email}`,
-    `TEL;TYPE=CELL:${siteConfig.phone}`,
     `URL:${siteUrl}`,
     `URL:${siteConfig.linkedin.url}`,
     "END:VCARD",

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUp, Contact, FileText, Github, Linkedin, Phone } from "lucide-react";
+import { ArrowUp, Contact, FileText, Github, Linkedin } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
@@ -31,11 +31,6 @@ export function ContactSection() {
           <Button asChild variant="outline" size="lg">
             <a href="/contact.vcf" download>
               <Contact /> Save contact
-            </a>
-          </Button>
-          <Button asChild variant="outline" size="lg" className="col-span-2">
-            <a href={`tel:${siteConfig.phone}`}>
-              <Phone /> {siteConfig.phone}
             </a>
           </Button>
           <Button asChild variant="outline" size="lg">

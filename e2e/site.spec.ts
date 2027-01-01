@@ -297,3 +297,9 @@ test.describe("when something is missing", () => {
     await expect(page.getByRole("link", { name: siteConfig.email })).toBeInViewport();
   });
 });
+
+test("no phone number is published", async ({ request }) => {
+  for (const path of ["/", "/resume", "/contact.vcf"]) {
+    expect(await (await request.get(path)).text()).not.toMatch(/tel:|TEL;|telephone|\+91/);
+  }
+});
