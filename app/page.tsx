@@ -1,18 +1,16 @@
-import { Hero } from "@/components/hero";
-import { BentoGrid } from "@/components/bento-grid";
-import { ProjectsSection } from "@/components/project-card";
+import { Intro } from "@/components/intro";
 import { SkillsSection } from "@/components/skills-section";
-import { EducationTimeline } from "@/components/education-timeline";
+import { ProjectsSection } from "@/components/projects-section";
+import { EducationSection } from "@/components/education-section";
 import { ContactSection } from "@/components/contact-section";
 
 export default function Home() {
   return (
-    <main className="relative">
-      <Hero />
-      <BentoGrid />
-      <ProjectsSection />
+    <main>
+      <Intro />
       <SkillsSection />
-      <EducationTimeline />
+      <ProjectsSection />
+      <EducationSection />
       <ContactSection />
     </main>
   );

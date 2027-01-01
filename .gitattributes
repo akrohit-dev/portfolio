@@ -1,0 +1,11 @@
+# Store and check out text with LF everywhere, so Windows, CI and Vercel see the same files
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary
+*.woff2 binary
+
+# Generated: keep it out of diffs and language stats
+package-lock.json linguist-generated=true
