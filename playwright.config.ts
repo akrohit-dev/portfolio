@@ -10,6 +10,7 @@ export default defineConfig({
   workers: 2,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
+  expect: { timeout: 15_000 }, // 3D models start slowly on machines without a graphics chip
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
   use: { baseURL: `http://localhost:${port}`, trace: "retain-on-failure", channel },
   projects: [

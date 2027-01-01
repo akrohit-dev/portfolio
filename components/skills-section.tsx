@@ -6,7 +6,7 @@ export function SkillsSection() {
   return (
     <Section id="skills" title="Skills" note="Underlined skills link to the project where I used them.">
       {Object.entries(skills).map(([category, items]) => (
-        <Reveal key={category} className="grid gap-3 border-t py-8 md:grid-cols-12 md:py-10">
+        <Reveal key={category} className="reveal-row grid gap-3 py-8 md:grid-cols-12 md:py-10">
           <h3 className="text-base font-semibold text-muted-foreground md:col-span-3 md:pt-2">{category}</h3>
           <ul className="flex flex-wrap gap-x-7 gap-y-2 font-display text-2xl font-medium tracking-tight md:col-span-9 md:text-4xl md:leading-tight">
             {items.map((name) => {

@@ -25,9 +25,10 @@ const config: Config = {
         ring: token("primary"),
       },
       fontFamily: {
-        display: ["var(--font-display)", "sans-serif"],
+        display: ["var(--font-display)", "Archivo Stand-in", "sans-serif"],
         sans: ["var(--font-sans)", "sans-serif"],
       },
+      transitionTimingFunction: { "out-expo": "cubic-bezier(0.22, 1, 0.36, 1)" },
       borderRadius: { md: "3px", sm: "2px" },
     },
   },

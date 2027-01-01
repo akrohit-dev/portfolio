@@ -8,7 +8,7 @@ export function EducationSection() {
       <ol>
         {education.map((item) => (
           <li key={item.degree}>
-            <Reveal className="grid gap-2 border-t py-8 md:grid-cols-12 md:items-baseline md:gap-6">
+            <Reveal className="reveal-row grid gap-2 py-8 md:grid-cols-12 md:items-baseline md:gap-6">
               <p className="tabular-nums text-muted-foreground md:col-span-3">{item.period}</p>
               <div className="md:col-span-6">
                 <h3 className="text-xl font-semibold tracking-tight md:text-2xl">{item.degree}</h3>

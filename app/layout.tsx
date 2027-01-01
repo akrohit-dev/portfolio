@@ -1,15 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-import { Backdrop } from "@/components/backdrop";
 import { JsonLd } from "@/components/json-ld";
-import { Navbar } from "@/components/navbar";
-import { SmoothScroll } from "@/components/smooth-scroll";
 import { siteConfig } from "@/data/resume";
 import { siteUrl } from "@/lib/site-url";
 
-const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
-const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans" });
+// Its stand-in while loading is in globals.css, sized for the wide cut used in headings
+const display = localFont({
+  src: "../assets/fonts/archivo-latin.woff2",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+  variable: "--font-display",
+  adjustFontFallback: false,
+});
+const sans = localFont({
+  src: "../assets/fonts/ibm-plex-sans-latin.woff2",
+  weight: "100 700",
+  variable: "--font-sans",
+  adjustFontFallback: "Arial",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -45,9 +54,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>
         <JsonLd />
-        <SmoothScroll />
-        <Backdrop />
-        <Navbar />
+        <a
+          href="#main"
+          className="fixed left-4 top-3 z-[60] -translate-y-20 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:translate-y-0"
+        >
+          Skip to content
+        </a>
         {children}
       </body>
     </html>

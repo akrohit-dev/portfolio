@@ -1,4 +1,5 @@
-import { Github, Linkedin, Phone } from "lucide-react";
+import Link from "next/link";
+import { ArrowUp, Contact, FileText, Github, Linkedin, Phone } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
@@ -22,6 +23,16 @@ export function ContactSection() {
         </a>
         <div className="mt-10 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap [&>*]:px-4 sm:[&>*]:px-6">
           <CopyButton value={siteConfig.email} label="Copy email" />
+          <Button asChild variant="outline" size="lg">
+            <Link href="/resume">
+              <FileText /> Resume
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <a href="/contact.vcf" download>
+              <Contact /> Save contact
+            </a>
+          </Button>
           <Button asChild variant="outline" size="lg" className="col-span-2">
             <a href={`tel:${siteConfig.phone}`}>
               <Phone /> {siteConfig.phone}
@@ -44,6 +55,9 @@ export function ContactSection() {
           © {new Date().getFullYear()} {siteConfig.name}
         </p>
         <p>{siteConfig.location}</p>
+        <a href="#home" className="-my-2 flex items-center gap-1.5 py-2 transition-colors hover:text-foreground">
+          Back to top <ArrowUp className="size-4" />
+        </a>
       </footer>
     </Section>
   );

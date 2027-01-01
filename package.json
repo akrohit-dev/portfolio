@@ -35,9 +35,13 @@
     "@types/three": "^0.188.0",
     "autoprefixer": "^10.0.1",
     "eslint": "^9",
-    "eslint-config-next": "15.2.4",
-    "postcss": "^8",
+    "eslint-config-next": "^15.5.14",
+    "postcss": "^8.5.35",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "@axe-core/playwright": "^4.14.1"
+  },
+  "overrides": {
+    "postcss": "$postcss"
   }
 }

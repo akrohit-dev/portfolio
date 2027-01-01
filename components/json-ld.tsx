@@ -17,7 +17,6 @@ export function JsonLd() {
       description: siteConfig.description,
       jobTitle: "Mechanical Engineering Student",
       email: siteConfig.email,
-      telephone: siteConfig.phone,
       affiliation: { "@type": "CollegeOrUniversity", name: degree.institution },
       alumniOf: [...new Set(schools.map((s) => s.institution))].map((name) => ({ "@type": "School", name })),
       knowsAbout: Object.values(skills).flat(),
