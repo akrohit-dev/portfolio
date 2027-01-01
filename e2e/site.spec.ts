@@ -5,6 +5,23 @@ import { education, projects, siteConfig, skills } from "../data/resume";
 const sections = ["About", "Skills", "Projects", "Education", "Contact"];
 const live = (page: Page) => page.locator('[data-model="live"]');
 
+/**
+ * Runs the live models even without a graphics chip, as on CI, where the page would show pictures.
+ * Everything works as usual except that nothing is painted, because that takes seconds per frame.
+ */
+async function withModels(page: Page) {
+  await page.addInitScript(() => {
+    const gl = WebGL2RenderingContext.prototype;
+    const getParameter = gl.getParameter;
+    gl.getParameter = function (name: number) {
+      const value = getParameter.call(this, name);
+      if (typeof value !== "string" || !/swiftshader|llvmpipe/i.test(value)) return value;
+      gl.drawArrays = gl.drawElements = gl.drawArraysInstanced = gl.drawElementsInstanced = () => {};
+      return "Graphics chip";
+    };
+  });
+}
+
 /** Brings every part of the page on screen once, as a reader would. */
 async function readThrough(page: Page) {
   for (const id of ["skills", "nanofluid", "wire-rope", "education", "contact"]) {
@@ -13,16 +30,35 @@ async function readThrough(page: Page) {
   }
 }
 
-test("shows the main content without errors", async ({ page }) => {
+/** Collects everything the browser reports as an error. */
+function watchErrors(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+  return errors;
+}
 
+test("shows the main content without errors", async ({ page }) => {
+  const errors = watchErrors(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/AK\s*Rohit/);
   for (const { title } of projects) await expect(page.getByRole("heading", { name: title })).toBeAttached();
   for (const { degree } of education) await expect(page.getByRole("heading", { name: degree })).toBeAttached();
   await readThrough(page);
+  expect(errors).toEqual([]);
+});
+
+test("every 3D model starts without errors", async ({ page }) => {
+  test.slow(); // three cold starts, without a graphics chip on CI
+  const errors = watchErrors(page);
+  await withModels(page);
+  await page.goto("/");
+  const models = page.locator("[data-model]");
+  await expect(models).toHaveCount(3);
+  for (const model of await models.all()) {
+    await model.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(model).toHaveAttribute("data-model", "live", { timeout: 25_000 });
+  }
   expect(errors).toEqual([]);
 });
 
@@ -37,6 +73,7 @@ test("navigation reaches every section", async ({ page, isMobile }) => {
 
 test("a finger swipe over the 3D model scrolls the page", async ({ page, isMobile }) => {
   test.skip(!isMobile, "touch only");
+  await withModels(page);
   await page.goto("/");
   await page.locator("canvas").first().waitFor();
   const touch = await page.context().newCDPSession(page);
@@ -50,6 +87,7 @@ test("a finger swipe over the 3D model scrolls the page", async ({ page, isMobil
 
 test("a finger swipe that starts on a slider scrolls the page and leaves the slider alone", async ({ page, isMobile }) => {
   test.skip(!isMobile, "touch only");
+  await withModels(page);
   await page.goto("/");
   const slider = page.getByRole("slider", { name: "Add alumina" });
   await slider.waitFor({ timeout: 20_000 });
@@ -68,6 +106,7 @@ test("a finger swipe that starts on a slider scrolls the page and leaves the sli
 
 test("choosing which gear to hold changes the ratio", async ({ page, isMobile }) => {
   test.skip(isMobile, "wide screens only");
+  await withModels(page);
   await page.goto("/");
   await page.getByRole("link", { name: "About", exact: true }).click();
   const control = page.getByRole("group", { name: "Gear to hold still" });
@@ -79,6 +118,7 @@ test("choosing which gear to hold changes the ratio", async ({ page, isMobile })
 });
 
 test("the model sliders work from the keyboard", async ({ page }) => {
+  await withModels(page);
   await page.goto("/");
   const heat = page.getByRole("slider", { name: "Heat the steel" });
   await heat.focus();
@@ -226,24 +266,33 @@ test.describe("when something is missing", () => {
     await page.context().close();
   });
 
-  test("pictures stand in for the 3D models without WebGL", async ({ page }) => {
-    await page.addInitScript(() => {
-      const original = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
-        return type.startsWith("webgl") ? null : Reflect.apply(original, this, [type, ...rest]);
-      } as typeof original;
+  for (const missing of ["WebGL", "a graphics chip"]) {
+    test(`pictures stand in for the 3D models without ${missing}`, async ({ page }) => {
+      await page.addInitScript((missing) => {
+        const getContext = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+          if (missing === "WebGL" && type.startsWith("webgl")) return null;
+          return Reflect.apply(getContext, this, [type, ...rest]);
+        } as typeof getContext;
+        if (missing === "WebGL") return;
+        const getParameter = WebGL2RenderingContext.prototype.getParameter;
+        WebGL2RenderingContext.prototype.getParameter = function (name: number) {
+          return name === 0x9246 ? "ANGLE (Google, Vulkan (SwiftShader Device))" : getParameter.call(this, name);
+        };
+      }, missing);
+      await page.goto("/");
+      await readThrough(page);
+      await expect(page.locator('[data-model="still"]')).toHaveCount(3);
+      await expect(page.locator("canvas")).toHaveCount(0);
+      const loaded = await page.locator("[data-model] img").evaluateAll((images) => images.every((i) => (i as HTMLImageElement).naturalWidth > 0));
+      expect(loaded).toBe(true);
+      await expect(page.getByRole("slider")).toHaveCount(0); // nothing for them to move
     });
-    await page.goto("/");
-    await readThrough(page);
-    await expect(page.locator('[data-model="still"]')).toHaveCount(3);
-    await expect(page.locator("canvas")).toHaveCount(0);
-    const loaded = await page.locator("[data-model] img").evaluateAll((images) => images.every((i) => (i as HTMLImageElement).naturalWidth > 0));
-    expect(loaded).toBe(true);
-    await expect(page.getByRole("slider")).toHaveCount(0); // nothing for them to move
-  });
+  }
 
   test("the page survives a 3D model that fails to download", async ({ page }) => {
     let blocked = 0;
+    await withModels(page);
     await page.route("**/_next/static/chunks/*.js", async (route) => {
       const response = await route.fetch();
       if (!(await response.text()).includes("WebGLRenderer")) return route.fulfill({ response });
@@ -278,6 +327,7 @@ test.describe("when something is missing", () => {
 
   test("a model comes back after the graphics chip drops it", async ({ page }) => {
     test.slow(); // two cold starts, without a graphics chip on CI
+    await withModels(page);
     await page.goto("/");
     const model = page.locator("[data-model]").first();
     await expect(model).toHaveAttribute("data-model", "live", { timeout: 20_000 });

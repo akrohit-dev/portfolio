@@ -5,8 +5,8 @@ import Image, { type StaticImageData } from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * `picture` means the still is all there will be: no WebGL 2, data saver, a failed download,
- * or a graphics chip that keeps dropping the model.
+ * `picture` means the still is all there will be: no WebGL 2 or graphics chip, data saver,
+ * a failed download, or a chip that keeps dropping the model.
  */
 export type ModelStatus = "loading" | "live" | "picture";
 
@@ -24,13 +24,26 @@ class KeepPicture extends Component<{ onFail: () => void; children: React.ReactN
   }
 }
 
-/** Needs WebGL 2, and respects a visitor who has asked their browser to save data. */
+/** What browsers call 3D that the processor draws. It is slow enough to freeze the whole page. */
+const SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+
+function rendererName(gl: WebGL2RenderingContext): string {
+  const name = gl.getParameter(gl.RENDERER);
+  if (name !== "WebKit WebGL") return name;
+  // Chrome only gives the real name through this extension
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  return info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : name;
+}
+
+/** Needs WebGL 2 on a graphics chip, and respects a visitor who has asked their browser to save data. */
 function canDraw() {
   const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
   if (connection?.saveData) return false;
-  const context = document.createElement("canvas").getContext("webgl2");
-  context?.getExtension("WEBGL_lose_context")?.loseContext();
-  return !!context;
+  const gl = document.createElement("canvas").getContext("webgl2");
+  if (!gl) return false;
+  const software = SOFTWARE.test(rendererName(gl));
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return !software;
 }
 
 const MAX_RESTARTS = 2;
