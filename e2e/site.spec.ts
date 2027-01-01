@@ -244,19 +244,19 @@ test.describe("when something is missing", () => {
 
   test("the page survives a 3D model that fails to download", async ({ page }) => {
     let blocked = 0;
-    await page.goto("/", { waitUntil: "commit" });
     await page.route("**/_next/static/chunks/*.js", async (route) => {
       const response = await route.fetch();
       if (!(await response.text()).includes("WebGLRenderer")) return route.fulfill({ response });
       blocked++;
       return route.abort();
     });
-    await page.reload();
+    await page.goto("/");
     await expect.poll(() => blocked).toBeGreaterThan(0);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(live(page)).toHaveCount(0);
     await page.locator("#contact").scrollIntoViewIfNeeded();
     await expect(page.getByRole("heading", { name: "Contact" })).toBeVisible();
+    await page.unrouteAll({ behavior: "wait" }); // a download still being checked would fail the test
   });
 
   test("the About text appears even if later downloads fail", async ({ page, request }) => {
